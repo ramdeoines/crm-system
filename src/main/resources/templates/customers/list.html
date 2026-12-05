@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customers - CRM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>Customers</h1>
+
+    <div class="message" th:if="${message}" th:text="${message}"></div>
+
+    <p><a class="btn" th:href="@{/customers/new}">Add customer</a></p>
+
+    <table th:unless="${customers.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.firstName + ' ' + c.lastName}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.phone}"></td>
+            <td th:text="${c.company}"></td>
+            <td th:text="${c.status}"></td>
+            <td>
+                <a th:href="@{/customers/{id}/edit(id=${c.id})}">Edit</a>
+                <form class="inline" method="post"
+                      th:action="@{/customers/{id}/delete(id=${c.id})}"
+                      onsubmit="return confirm('Delete this customer?');">
+                    <button type="submit" class="link-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${customers.isEmpty()}">No customers yet.</p>
+</main>
+</body>
+</html>

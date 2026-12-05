@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer - CRM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1 th:text="${customer.id == null} ? 'Add customer' : 'Edit customer'"></h1>
+
+    <form method="post" th:object="${customer}"
+          th:action="${customer.id == null} ? @{/customers} : @{/customers/{id}(id=${customer.id})}">
+
+        <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" th:field="*{firstName}">
+            <span class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+        </div>
+
+        <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" th:field="*{lastName}">
+            <span class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="text" th:field="*{email}">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div class="field">
+            <label for="phone">Phone</label>
+            <input type="text" th:field="*{phone}">
+            <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+        </div>
+
+        <div class="field">
+            <label for="company">Company</label>
+            <input type="text" th:field="*{company}">
+            <span class="error" th:if="${#fields.hasErrors('company')}" th:errors="*{company}"></span>
+        </div>
+
+        <div class="field">
+            <label for="status">Status</label>
+            <select th:field="*{status}">
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Save</button>
+        <a th:href="@{/customers}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

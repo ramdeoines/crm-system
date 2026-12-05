@@ -35,6 +35,18 @@ public class CustomerService {
     }
 
     @Transactional
+    public Customer update(Long id, Customer formData) {
+        Customer existing = findById(id);
+        existing.setFirstName(formData.getFirstName());
+        existing.setLastName(formData.getLastName());
+        existing.setEmail(formData.getEmail());
+        existing.setPhone(formData.getPhone());
+        existing.setCompany(formData.getCompany());
+        existing.setStatus(formData.getStatus());
+        return customerRepository.save(existing);
+    }
+
+    @Transactional
     public void deleteById(Long id) {
         Customer customer = findById(id);
         customerRepository.delete(customer);
