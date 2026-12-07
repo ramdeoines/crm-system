@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ramdeo.crm.exception.ResourceNotFoundException;
 import com.ramdeo.crm.model.Customer;
 import com.ramdeo.crm.repository.CustomerRepository;
+import com.ramdeo.crm.model.CustomerStatus;
 
 @Service
 public class CustomerService {
@@ -58,5 +59,11 @@ public class CustomerService {
             return customerRepository.existsByEmail(email);
         }
         return customerRepository.existsByEmailAndIdNot(email, id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Customer> search(String keyword, CustomerStatus status) {
+        String cleanedKeyword = keyword == null ? "" : keyword.trim();
+        return customerRepository.search(cleanedKeyword, status);
     }
 }

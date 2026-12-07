@@ -14,6 +14,18 @@
 
     <p><a class="btn" th:href="@{/customers/new}">Add customer</a></p>
 
+    <form class="search" method="get" th:action="@{/customers}">
+        <input type="text" name="keyword" th:value="${keyword}"
+               placeholder="Search by name, email or company">
+        <select name="status">
+            <option value="">All statuses</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${s == selectedStatus}"></option>
+        </select>
+        <button type="submit" class="btn">Search</button>
+        <a th:href="@{/customers}">Clear</a>
+    </form>
+
     <table th:unless="${customers.isEmpty()}">
         <thead>
         <tr>
@@ -44,7 +56,7 @@
         </tbody>
     </table>
 
-    <p th:if="${customers.isEmpty()}">No customers yet.</p>
+    <p th:if="${customers.isEmpty()}">No customers found.</p>
 </main>
 </body>
 </html>

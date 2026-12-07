@@ -10,3 +10,6 @@ th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #ddd; }
 .message { background: #dcfce7; padding: 0.6rem; border-radius: 4px; margin-bottom: 1rem; }
 form.inline { display: inline; }
 .link-danger { background: none; border: none; color: #b91c1c; cursor: pointer; padding: 0; font: inherit; }
+.search { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+.search input[type="text"] { flex: 1; padding: 0.5rem; }
+.search select { padding: 0.5rem; }

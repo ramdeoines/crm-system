@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ramdeo.crm.model.Customer;
@@ -27,8 +28,13 @@ public class CustomerController {
     }
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("customers", customerService.findAll());
+    public String list(@RequestParam(required = false) String keyword,
+                       @RequestParam(required = false) CustomerStatus status,
+                       Model model) {
+        model.addAttribute("customers", customerService.search(keyword, status));
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("selectedStatus", status);
+        model.addAttribute("statuses", CustomerStatus.values());
         return "customers/list";
     }
 
