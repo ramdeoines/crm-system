@@ -13,3 +13,6 @@ form.inline { display: inline; }
 .search { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
 .search input[type="text"] { flex: 1; padding: 0.5rem; }
 .search select { padding: 0.5rem; }
+.narrow { max-width: 400px; }
+.error-box { background: #fee2e2; padding: 0.6rem; border-radius: 4px; margin-bottom: 1rem; color: #7f1d1d; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
